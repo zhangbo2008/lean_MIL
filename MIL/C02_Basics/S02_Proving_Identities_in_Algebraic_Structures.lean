@@ -3,7 +3,7 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Basic.Real.Basic
 public import MIL.Common
 
-section          --抽代: 定义一个环, 下面是他符合的定理.
+section          --抽代: 定义一个环, 下面是他符合的定理.  感觉又回到了抽象代码 , 使用几条公里推一堆定理的时代.
 variable (R : Type*) [Ring R]
 
 #check (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))
@@ -43,20 +43,50 @@ example : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by ring
 example (hyp : c = d * a + b) (hyp' : b = a * d) : c = 2 * a * d := by
   rw [hyp, hyp']
   ring
-
 end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace MyRing
 variable {R : Type*} [Ring R]
-
 theorem add_zero (a : R) : a + 0 = a := by rw [add_comm, zero_add]
-
 theorem add_neg_cancel (a : R) : a + -a = 0 := by rw [add_comm, neg_add_cancel]
-
 #check MyRing.add_zero
 #check add_zero
-
 end MyRing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace MyRing
 variable {R : Type*} [Ring R]
@@ -66,13 +96,32 @@ theorem neg_add_cancel_left (a b : R) : -a + (a + b) = b := by
 
 -- Prove these:
 theorem add_neg_cancel_right (a b : R) : a + b + -b = a := by
-  sorry
+  rw[add_assoc, add_comm b,neg_add_cancel, add_zero]
 
 theorem add_left_cancel {a b c : R} (h : a + b = a + c) : b = c := by
-  sorry
+  rw[←neg_add_cancel_left a b,h,← add_assoc,neg_add_cancel,zero_add]
+
+
+
 
 theorem add_right_cancel {a b c : R} (h : a + b = c + b) : a = c := by
-  sorry
+
+    rw [← add_neg_cancel_right a b]
+    rw [h ]
+    rw [add_neg_cancel_right]
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem mul_zero (a : R) : a * 0 = 0 := by
   have h : a * 0 + a * 0 = a * 0 + 0 := by
@@ -80,7 +129,11 @@ theorem mul_zero (a : R) : a * 0 = 0 := by
   rw [add_left_cancel h]
 
 theorem zero_mul (a : R) : 0 * a = 0 := by
-  sorry
+
+  have h : 0 * a + 0 * a = 0 * a + 0 := by rw [← add_mul, add_zero, add_zero]
+  rw [add_left_cancel h]
+
+
 
 theorem neg_eq_of_add_eq_zero {a b : R} (h : a + b = 0) : -a = b := by
   sorry
@@ -134,6 +187,20 @@ variable (A : Type*) [AddGroup A]
 #check (neg_add_cancel : ∀ a : A, -a + a = 0)
 
 end
+
+
+
+
+
+
+
+
+
+
+-- 群运算. 结合律, 有1元有逆元
+
+
+
 
 section
 variable {G : Type*} [Group G]
