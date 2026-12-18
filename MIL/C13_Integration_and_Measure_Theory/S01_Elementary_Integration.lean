@@ -14,11 +14,11 @@ open MeasureTheory intervalIntegral
 open Interval
 -- this introduces the notation `[[a, b]]` for the segment from `min a b` to `max a b`
 
-example (a b : ℝ) : (∫ x in a..b, x) = (b ^ 2 - a ^ 2) / 2 :=
-  integral_id
+example (a b : ℝ) : (∫ x in a..b, x) = (b ^ 2 - a ^ 2) / 2 := by
+  apply integral_id
 
 example {a b : ℝ} (h : (0 : ℝ) ∉ [[a, b]]) : (∫ x in a..b, 1 / x) = Real.log (b / a) :=
-  integral_one_div h
+  integral_one_div h  -- 这种命题是一个已经纯在的定理本身, 所以直接写定理即可, 不用写by
 
 example (f : ℝ → ℝ) (hf : Continuous f) (a b : ℝ) : deriv (fun u ↦ ∫ x in a..u, f x) b = f b :=
   (integral_hasStrictDerivAt_right (hf.intervalIntegrable _ _) (hf.stronglyMeasurableAtFilter _ _)

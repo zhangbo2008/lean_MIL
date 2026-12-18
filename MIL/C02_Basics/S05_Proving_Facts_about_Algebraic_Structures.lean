@@ -13,7 +13,7 @@ variable (x y z : α)
 
 
 #check x < y
-#check (lt_irrefl x : ¬ (x < x))
+#check (lt_irrefl x : ¬ (x < x))   -- ¬ 表示命题的否定.
 #check (lt_trans : x < y → y < z → x < z)
 #check (lt_of_le_of_lt : x ≤ y → y < z → x < z)
 #check (lt_of_lt_of_le : x < y → y ≤ z → x < z)
@@ -27,7 +27,7 @@ section
 variable {α : Type*} [Lattice α]
 variable (x y z : α)
 
-#check x ⊓ y
+#check x ⊓ y--序里面取最小
 #check (inf_le_left : x ⊓ y ≤ x)
 #check (inf_le_right : x ⊓ y ≤ y)
 #check (le_inf : z ≤ x → z ≤ y → z ≤ x ⊓ y)
@@ -37,7 +37,15 @@ variable (x y z : α)
 #check (sup_le : x ≤ z → y ≤ z → x ⊔ y ≤ z)
 
 example : x ⊓ y = y ⊓ x := by
-  sorry
+  apply le_antisymm
+  repeat --对，**多个子目标分开写证明分支的时候，就用 `·`（就是那个点，读作 bullet）**。
+  .apply le_inf
+   .apply inf_le_right
+   .apply inf_le_left
+
+
+
+
 
 example : x ⊓ y ⊓ z = x ⊓ (y ⊓ z) := by
   sorry
@@ -110,4 +118,3 @@ example (x y : X) : 0 ≤ dist x y := by
   sorry
 
 end
-
